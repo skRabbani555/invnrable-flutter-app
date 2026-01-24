@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'login.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'bindings/app_binding.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
@@ -12,10 +15,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Mini Shop',
-      home: const LoginPage(), 
+      initialBinding: AppBinding(),
+      home: const LoginPage(),
     );
   }
 }

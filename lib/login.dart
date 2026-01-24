@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'home.dart';
 import 'signup.dart';
 
@@ -32,10 +33,7 @@ class _LoginPageState extends State<LoginPage> {
     }
 
     // Fake login success (replace later with real auth)
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => const HomePage()),
-    );
+    Get.offAll(() => HomePage());
   }
 
   void showSnackBar(String message) {
